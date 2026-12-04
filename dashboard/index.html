@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — pre-token protocols, ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true"></div>
+    <div>
+      <h1>Token Launch Radar</h1>
+      <p class="tagline">Protocols whose token does not exist yet, ranked by what that token could be worth — and how to farm each one.</p>
+    </div>
+  </div>
+  <div class="mast-meta">
+    <span id="model-chip" class="chip chip-accent"></span>
+    <span id="asof-chip" class="chip"></span>
+  </div>
+</header>
+
+<section id="stats" class="stats" aria-label="Coverage"></section>
+
+<section class="method panel">
+  <h2>How the radar values a launch</h2>
+  <p id="method-text"></p>
+  <div id="category-multiples"></div>
+</section>
+
+<nav class="views" aria-label="Views">
+  <a id="tab-board" href="#/">The board</a>
+  <a id="tab-live" href="#/live">Live tokens <span class="views-note">the calibration set</span></a>
+</nav>
+
+<main>
+  <section id="view-board">
+    <div class="controls panel">
+      <label class="ctl ctl-search">Search
+        <input id="f-q" type="search" placeholder="Name or slug…" autocomplete="off">
+      </label>
+      <label class="ctl">Category
+        <select id="f-category"></select>
+      </label>
+      <label class="ctl">Chain
+        <select id="f-chain"></select>
+      </label>
+      <label class="ctl">Min implied value
+        <select id="f-min">
+          <option value="0">Any</option>
+          <option value="1000000">$1M</option>
+          <option value="10000000">$10M</option>
+          <option value="50000000">$50M</option>
+          <option value="100000000">$100M</option>
+        </select>
+      </label>
+      <label class="ctl">Sort by
+        <select id="f-sort">
+          <option value="rank">Implied value (rank)</option>
+          <option value="tvl">TVL</option>
+          <option value="change">7d change</option>
+          <option value="age">Time tokenless</option>
+          <option value="name">Name</option>
+        </select>
+      </label>
+      <label class="ctl ctl-check">
+        <input id="f-wl" type="checkbox"> Watchlist only
+      </label>
+      <span id="row-count" class="row-count"></span>
+    </div>
+    <div class="panel table-wrap">
+      <table id="board">
+        <thead>
+          <tr>
+            <th data-sort="rank" class="num">#</th>
+            <th data-sort="name">Protocol</th>
+            <th>Category</th>
+            <th>Chains</th>
+            <th data-sort="tvl" class="num">TVL</th>
+            <th data-sort="change" class="num">7d</th>
+            <th data-sort="age" class="num">Tokenless</th>
+            <th class="num">Cat. multiple</th>
+            <th data-sort="rank" class="num">Implied value</th>
+          </tr>
+        </thead>
+        <tbody id="board-body"></tbody>
+      </table>
+      <p id="board-empty" class="empty" hidden>No protocol matches those filters. Loosen one and the radar sweeps again.</p>
+    </div>
+    <p class="hint">Click any row for the protocol's model breakdown and its full farm plan. <span class="dot dot-wl"></span> marks a watchlist protocol (TVL at or above the floor); the rest are early finds below it.</p>
+  </section>
+
+  <section id="view-detail" hidden></section>
+
+  <section id="view-live" hidden>
+    <div class="panel table-wrap">
+      <table id="live-table">
+        <thead>
+          <tr>
+            <th class="num">#</th>
+            <th>Protocol</th>
+            <th>Category</th>
+            <th class="num">TVL</th>
+            <th class="num">Market cap</th>
+            <th class="num">Mcap / TVL</th>
+            <th class="num">7d</th>
+          </tr>
+        </thead>
+        <tbody id="live-body"></tbody>
+      </table>
+    </div>
+    <p class="hint">These tokens already trade, so the board never ranks them: it learns from them. Each category's multiple is the median of its tokenized protocols' market-cap/TVL, winsorized and shrunk toward the global median — the Live view is that calibration, shown with the market's own numbers.</p>
+  </section>
+</main>
+
+<footer>
+  <p id="source-line"></p>
+  <p>Implied value is a model's estimate from one frozen snapshot, not a price prediction and not financial advice. Farm plans are starting points: verify every step in the protocol's own app before moving funds.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
