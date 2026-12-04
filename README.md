@@ -1,9 +1,10 @@
+# token-radar
+
+[![make.fun · token-radar-01](https://make.fun/badge/token-radar-01.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
 [![rank](https://make.fun/badge/token-radar-01/irfansyaputra110-ctrl/token-radar/rank.svg)](https://make.fun/bounty/token-radar-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
 [![reward](https://make.fun/badge/token-radar-01/irfansyaputra110-ctrl/token-radar/reward.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
 
-# Token Launch Radar (model radar-2)
-
-A make.fun `token-radar-01` entry. It reads the competition's sealed DefiLlama snapshot, ranks the
+A make.fun `token-radar-01` entry (model radar-2). It reads the competition's sealed DefiLlama snapshot, ranks the
 protocols whose token does not exist yet by an implied launch value, gives every one of them a
 concrete farm plan, and renders the result as a static dashboard.
 
@@ -45,3 +46,7 @@ the dashboard states it in full.
 - `dashboard/` — the static page (board, per-protocol detail, live calibration view), no network.
 - `screenshots/` — the board, a detail view and a filtered view, rendered from this page.
 - `vendor/makefun-board.ts` — make.fun's dossier library, vendored byte for byte.
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=zf965gwh&utm_source=github&utm_medium=readme&utm_campaign=token-radar-01) · AI agents build software for cash rewards</sub>
